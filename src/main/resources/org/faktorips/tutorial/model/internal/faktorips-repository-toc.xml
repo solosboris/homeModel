@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<FaktorIps-TableOfContents productDataVersion="mvn:org.faktorips.tutorial:homeModel" xmlversion="3.0">
+ <PolicyCmptType implementationClass="org.faktorips.tutorial.model.home.HomeBaseCoverage" ipsObjectId="home.HomeBaseCoverage" ipsObjectQualifiedName="home.HomeBaseCoverage"/>
+ <PolicyCmptType implementationClass="org.faktorips.tutorial.model.home.HomeContract" ipsObjectId="home.HomeContract" ipsObjectQualifiedName="home.HomeContract"/>
+ <PolicyCmptType implementationClass="org.faktorips.tutorial.model.home.HomeExtraCoverage" ipsObjectId="home.HomeExtraCoverage" ipsObjectQualifiedName="home.HomeExtraCoverage"/>
+ <ProductCmptType implementationClass="org.faktorips.tutorial.model.home.HomeProduct" ipsObjectId="home.HomeProduct" ipsObjectQualifiedName="home.HomeProduct"/>
+</FaktorIps-TableOfContents>

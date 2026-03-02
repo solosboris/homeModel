@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PolicyCmptType xmlns="http://www.faktorzehn.org" since="1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.faktorzehn.org https://doc.faktorzehn.org/schema/faktor-ips/26.1/PolicyCmptType.xsd" xml:space="preserve">
+ <Label locale="en"/>
+ <Description locale="en"/>
+ <Association associationType="comp" configurable="true" inverseAssociation="HomeContract" maxCardinality="1" minCardinality="1" modifier="published" since="1.0" target="home.HomeBaseCoverage" targetRoleSingular="HomeBaseCoverage">
+  <Label locale="en"/>
+  <Description locale="en"/>
+ </Association>
+ <Association associationType="comp" configurable="true" inverseAssociation="HomeContract" maxCardinality="*" minCardinality="0" modifier="published" since="1.0" target="home.HomeExtraCoverage" targetRolePlural="HomeExtraCoverage" targetRoleSingular="HomeExtraCoverage">
+  <Label locale="en"/>
+  <Description locale="en"/>
+ </Association>
+ <Attribute attributeType="changeable" changingOverTime="true" datatype="Integer" modifier="published" name="paymentMode" since="1.0">
+  <DefaultValue>0</DefaultValue>
+  <Label locale="en"/>
+  <Description locale="en"/>
+  <ValueSet>
+   <AllValues containsNull="true"/>
+  </ValueSet>
+ </Attribute>
+ <Attribute attributeType="changeable" changingOverTime="true" datatype="String" modifier="published" name="zipcode" since="1.0">
+  <DefaultValue isNull="true"/>
+  <Label locale="en"/>
+  <Description locale="en"/>
+  <ValueSet>
+   <AllValues containsNull="true"/>
+  </ValueSet>
+ </Attribute>
+ <Attribute attributeType="derived" changingOverTime="true" datatype="String" modifier="published" name="ratingDistrict" since="1.0">
+  <DefaultValue isNull="true"/>
+  <Label locale="en"/>
+  <Description locale="en"/>
+  <ValueSet>
+   <AllValues containsNull="true"/>
+  </ValueSet>
+ </Attribute>
+ <Attribute attributeType="changeable" changingOverTime="true" datatype="Integer" modifier="published" name="livingSpace" since="1.0">
+  <DefaultValue>0</DefaultValue>
+  <Label locale="en"/>
+  <Description locale="en"/>
+  <ValueSet>
+   <Range containsNull="false">
+    <LowerBound>0</LowerBound>
+    <UpperBound isNull="true"/>
+    <Step isNull="true"/>
+   </Range>
+  </ValueSet>
+ </Attribute>
+ <Attribute attributeType="derived" changingOverTime="true" datatype="Money" modifier="published" name="proposedSumInsured" since="1.0">
+  <DefaultValue isNull="true"/>
+  <Label locale="en"/>
+  <Description locale="en"/>
+  <ValueSet>
+   <AllValues containsNull="false"/>
+  </ValueSet>
+ </Attribute>
+ <Attribute attributeType="changeable" changingOverTime="true" datatype="Money" modifier="published" name="sumInsured" since="1.0">
+  <DefaultValue isNull="true"/>
+  <Label locale="en"/>
+  <Description locale="en"/>
+  <ValueSet>
+   <Range containsNull="false">
+    <LowerBound>0.00 EUR</LowerBound>
+    <UpperBound isNull="true"/>
+    <Step isNull="true"/>
+   </Range>
+  </ValueSet>
+ </Attribute>
+</PolicyCmptType>

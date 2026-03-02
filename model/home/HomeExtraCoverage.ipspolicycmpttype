@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PolicyCmptType xmlns="http://www.faktorzehn.org" since="1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.faktorzehn.org https://doc.faktorzehn.org/schema/faktor-ips/26.1/PolicyCmptType.xsd" xml:space="preserve">
+ <Label locale="en"/>
+ <Description locale="en"/>
+ <Association associationType="reverseComp" configurable="true" inverseAssociation="HomeExtraCoverage" maxCardinality="1" minCardinality="1" modifier="published" since="1.0" target="home.HomeContract" targetRoleSingular="HomeContract">
+  <Label locale="en"/>
+  <Description locale="en"/>
+ </Association>
+ <Attribute attributeType="derived" changingOverTime="true" datatype="Money" modifier="published" name="sumInsured" since="1.0">
+  <DefaultValue>0.00 EUR</DefaultValue>
+  <Label locale="en"/>
+  <Description locale="en"/>
+  <ValueSet>
+   <Range containsNull="false">
+    <LowerBound>0.00 EUR</LowerBound>
+    <UpperBound isNull="true"/>
+    <Step isNull="true"/>
+   </Range>
+  </ValueSet>
+ </Attribute>
+</PolicyCmptType>
