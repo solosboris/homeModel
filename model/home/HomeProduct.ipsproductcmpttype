@@ -23,7 +23,20 @@
   <Label locale="en"/>
   <Description locale="en"/>
   <ValueSet>
-   <AllValues containsNull="false"/>
+   <Enum>
+    <Value>
+     <Data>1</Data>
+    </Value>
+    <Value>
+     <Data>2</Data>
+    </Value>
+    <Value>
+     <Data>4</Data>
+    </Value>
+    <Value>
+     <Data>12</Data>
+    </Value>
+   </Enum>
   </ValueSet>
  </Attribute>
  <Attribute changingOverTime="false" datatype="Integer" modifier="published" name="allowedRangeLivingSpace" since="1.0" visible="true">
@@ -39,7 +52,7 @@
   </ValueSet>
  </Attribute>
  <Attribute changingOverTime="false" datatype="Money" modifier="published" name="proposedSumInsuredPerSqm" since="1.0" visible="true">
-  <DefaultValue>0.00 EUR</DefaultValue>
+  <DefaultValue>900.00 EUR</DefaultValue>
   <Label locale="en"/>
   <Description locale="en"/>
   <ValueSet>
@@ -47,12 +60,12 @@
   </ValueSet>
  </Attribute>
  <Attribute changingOverTime="false" datatype="Money" modifier="published" name="allowedRangeSumInsured" since="1.0" visible="true">
-  <DefaultValue>0.00 EUR</DefaultValue>
+  <DefaultValue>100.00 EUR</DefaultValue>
   <Label locale="en"/>
   <Description locale="en"/>
   <ValueSet>
    <Range containsNull="false">
-    <LowerBound>0.00 EUR</LowerBound>
+    <LowerBound>10.00 EUR</LowerBound>
     <UpperBound isNull="true"/>
     <Step isNull="true"/>
    </Range>

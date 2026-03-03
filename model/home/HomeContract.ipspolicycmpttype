@@ -11,11 +11,24 @@
   <Description locale="en"/>
  </Association>
  <Attribute attributeType="changeable" changingOverTime="false" datatype="Integer" modifier="published" name="paymentMode" since="1.0" valueSetConfiguredByProduct="true">
-  <DefaultValue>0</DefaultValue>
+  <DefaultValue isNull="true"/>
   <Label locale="en"/>
   <Description locale="en"/>
   <ValueSet>
-   <AllValues containsNull="true"/>
+   <Enum>
+    <Value>
+     <Data>1</Data>
+    </Value>
+    <Value>
+     <Data>2</Data>
+    </Value>
+    <Value>
+     <Data>4</Data>
+    </Value>
+    <Value>
+     <Data>12</Data>
+    </Value>
+   </Enum>
   </ValueSet>
  </Attribute>
  <Attribute attributeType="changeable" changingOverTime="true" datatype="String" modifier="published" name="zipcode" since="1.0">
@@ -31,7 +44,23 @@
   <Label locale="en"/>
   <Description locale="en"/>
   <ValueSet>
-   <AllValues containsNull="true"/>
+   <Enum>
+    <Value>
+     <Data>I</Data>
+    </Value>
+    <Value>
+     <Data>II</Data>
+    </Value>
+    <Value>
+     <Data>III</Data>
+    </Value>
+    <Value>
+     <Data>IV</Data>
+    </Value>
+    <Value>
+     <Data>V</Data>
+    </Value>
+   </Enum>
   </ValueSet>
  </Attribute>
  <Attribute attributeType="changeable" changingOverTime="true" datatype="Integer" modifier="published" name="livingSpace" since="1.0">
@@ -47,11 +76,15 @@
   </ValueSet>
  </Attribute>
  <Attribute attributeType="derived" changingOverTime="true" datatype="Money" modifier="published" name="proposedSumInsured" since="1.0">
-  <DefaultValue isNull="true"/>
+  <DefaultValue>900.00 EUR</DefaultValue>
   <Label locale="en"/>
   <Description locale="en"/>
   <ValueSet>
-   <AllValues containsNull="false"/>
+   <Range containsNull="false">
+    <LowerBound>100.00 EUR</LowerBound>
+    <UpperBound>10000.00 EUR</UpperBound>
+    <Step isNull="true"/>
+   </Range>
   </ValueSet>
  </Attribute>
  <Attribute attributeType="changeable" changingOverTime="true" datatype="Money" modifier="published" name="sumInsured" since="1.0">

@@ -204,8 +204,9 @@ public class HomeProductBuilder {
 	 * get the builder of the target object for further processing. Use the method
 	 * {@link #add()} if you want to create multiple target objects and always
 	 * return to this builder instead of the target builder.
-	 * 
+	 *
 	 * @see #add()
+	 *
 	 * @generated
 	 */
 	@IpsGenerated
@@ -219,8 +220,9 @@ public class HomeProductBuilder {
 	 * you always could return to this builder for further processing. Use the
 	 * method {@link #associate()} if you want to have the builder of the target
 	 * object.
-	 * 
+	 *
 	 * @see #associate()
+	 *
 	 * @generated
 	 */
 	@IpsGenerated
@@ -244,6 +246,7 @@ public class HomeProductBuilder {
 		/**
 		 * @generated
 		 */
+		@IpsGenerated
 		protected AssociationBuilder(HomeProductBuilder productBuilder) {
 			this.productBuilder = productBuilder;
 		}
@@ -254,6 +257,7 @@ public class HomeProductBuilder {
 		 *
 		 * @generated
 		 */
+		@IpsGenerated
 		public <T extends HomeBaseCoverageTypeBuilder> T homeBaseCoverageType(T targetBuilder) {
 			getResult().setHomeBaseCoverageType(targetBuilder.getResult());
 			return targetBuilder;
@@ -265,6 +269,7 @@ public class HomeProductBuilder {
 		 *
 		 * @generated
 		 */
+		@IpsGenerated
 		public <T extends HomeBaseCoverageTypeBuilder> T homeBaseCoverageType(T targetBuilder,
 				CardinalityRange cardinality) {
 			getResult().setHomeBaseCoverageType(targetBuilder.getResult(), cardinality);
@@ -277,6 +282,7 @@ public class HomeProductBuilder {
 		 *
 		 * @generated
 		 */
+		@IpsGenerated
 		public HomeBaseCoverageTypeBuilder homeBaseCoverageType(String productCmptId) {
 			HomeBaseCoverageTypeBuilder targetBuilder = HomeBaseCoverageType.builder(getRepository(), productCmptId);
 			getResult().setHomeBaseCoverageType(targetBuilder.getResult());
@@ -289,6 +295,7 @@ public class HomeProductBuilder {
 		 *
 		 * @generated
 		 */
+		@IpsGenerated
 		public HomeBaseCoverageTypeBuilder homeBaseCoverageType(String id, String kindId, String versionId) {
 			HomeBaseCoverageTypeBuilder targetBuilder = HomeBaseCoverageType.builder(getRepository(), id, kindId,
 					versionId);
@@ -302,6 +309,7 @@ public class HomeProductBuilder {
 		 *
 		 * @generated
 		 */
+		@IpsGenerated
 		public HomeBaseCoverageTypeBuilder homeBaseCoverageType(String productCmptId, CardinalityRange cardinality) {
 			HomeBaseCoverageTypeBuilder targetBuilder = HomeBaseCoverageType.builder(getRepository(), productCmptId);
 			getResult().setHomeBaseCoverageType(targetBuilder.getResult(), cardinality);
@@ -314,6 +322,7 @@ public class HomeProductBuilder {
 		 *
 		 * @generated
 		 */
+		@IpsGenerated
 		public HomeBaseCoverageTypeBuilder homeBaseCoverageType(String id, String kindId, String versionId,
 				CardinalityRange cardinality) {
 			HomeBaseCoverageTypeBuilder targetBuilder = HomeBaseCoverageType.builder(getRepository(), id, kindId,
@@ -325,6 +334,7 @@ public class HomeProductBuilder {
 		/**
 		 * @generated
 		 */
+		@IpsGenerated
 		protected HomeProduct getResult() {
 			return productBuilder.getResult();
 		}
@@ -332,6 +342,7 @@ public class HomeProductBuilder {
 		/**
 		 * @generated
 		 */
+		@IpsGenerated
 		protected IModifiableRuntimeRepository getRepository() {
 			return productBuilder.getRepository();
 		}
@@ -353,6 +364,7 @@ public class HomeProductBuilder {
 		/**
 		 * @generated
 		 */
+		@IpsGenerated
 		protected AddAssociationBuilder(HomeProductBuilder productBuilder) {
 			this.productBuilder = productBuilder;
 		}
@@ -363,6 +375,7 @@ public class HomeProductBuilder {
 		 *
 		 * @generated
 		 */
+		@IpsGenerated
 		public HomeProductBuilder homeBaseCoverageType(HomeBaseCoverageType targetProduct) {
 			getResult().setHomeBaseCoverageType(targetProduct);
 			return done();
@@ -374,6 +387,7 @@ public class HomeProductBuilder {
 		 *
 		 * @generated
 		 */
+		@IpsGenerated
 		public HomeProductBuilder homeBaseCoverageType(HomeBaseCoverageType targetProduct,
 				CardinalityRange cardinality) {
 			getResult().setHomeBaseCoverageType(targetProduct, cardinality);
@@ -386,6 +400,7 @@ public class HomeProductBuilder {
 		 *
 		 * @generated
 		 */
+		@IpsGenerated
 		public HomeProductBuilder homeBaseCoverageType(HomeBaseCoverageTypeBuilder targetBuilder) {
 			getResult().setHomeBaseCoverageType(targetBuilder.getResult());
 			return done();
@@ -397,6 +412,7 @@ public class HomeProductBuilder {
 		 *
 		 * @generated
 		 */
+		@IpsGenerated
 		public HomeProductBuilder homeBaseCoverageType(HomeBaseCoverageTypeBuilder targetBuilder,
 				CardinalityRange cardinality) {
 			getResult().setHomeBaseCoverageType(targetBuilder.getResult(), cardinality);
@@ -409,6 +425,7 @@ public class HomeProductBuilder {
 		 *
 		 * @generated
 		 */
+		@IpsGenerated
 		public HomeProductBuilder homeBaseCoverageType(String productCmptId) {
 			HomeBaseCoverageTypeBuilder targetBuilder = HomeBaseCoverageType.builder(getRepository(), productCmptId);
 			getResult().setHomeBaseCoverageType(targetBuilder.getResult());
@@ -421,6 +438,7 @@ public class HomeProductBuilder {
 		 *
 		 * @generated
 		 */
+		@IpsGenerated
 		public HomeProductBuilder homeBaseCoverageType(String id, String kindId, String versionId) {
 			HomeBaseCoverageTypeBuilder targetBuilder = HomeBaseCoverageType.builder(getRepository(), id, kindId,
 					versionId);
@@ -434,6 +452,7 @@ public class HomeProductBuilder {
 		 *
 		 * @generated
 		 */
+		@IpsGenerated
 		public HomeProductBuilder homeBaseCoverageType(String productCmptId, CardinalityRange cardinality) {
 			HomeBaseCoverageTypeBuilder targetBuilder = HomeBaseCoverageType.builder(getRepository(), productCmptId);
 			getResult().setHomeBaseCoverageType(targetBuilder.getResult(), cardinality);
@@ -446,6 +465,7 @@ public class HomeProductBuilder {
 		 *
 		 * @generated
 		 */
+		@IpsGenerated
 		public HomeProductBuilder homeBaseCoverageType(String id, String kindId, String versionId,
 				CardinalityRange cardinality) {
 			HomeBaseCoverageTypeBuilder targetBuilder = HomeBaseCoverageType.builder(getRepository(), id, kindId,
@@ -457,6 +477,7 @@ public class HomeProductBuilder {
 		/**
 		 * @generated
 		 */
+		@IpsGenerated
 		protected HomeProductBuilder done() {
 			return productBuilder;
 		}
@@ -464,6 +485,7 @@ public class HomeProductBuilder {
 		/**
 		 * @generated
 		 */
+		@IpsGenerated
 		protected HomeProduct getResult() {
 			return productBuilder.getResult();
 		}
@@ -471,6 +493,7 @@ public class HomeProductBuilder {
 		/**
 		 * @generated
 		 */
+		@IpsGenerated
 		protected IModifiableRuntimeRepository getRepository() {
 			return productBuilder.getRepository();
 		}

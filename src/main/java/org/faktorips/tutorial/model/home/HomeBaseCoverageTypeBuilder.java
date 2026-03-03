@@ -49,8 +49,9 @@ public class HomeBaseCoverageTypeBuilder {
 
 	/**
 	 * Sets the value of attribute name.
-	 * 
+	 *
 	 * @since 1.0
+	 *
 	 * @generated
 	 */
 	@IpsGenerated

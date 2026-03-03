@@ -39,7 +39,6 @@ import org.faktorips.runtime.internal.IpsStringUtils;
 import org.faktorips.runtime.internal.MultiValueXmlHelper;
 import org.faktorips.runtime.internal.EnumValues;
 import org.faktorips.valueset.OrderedValueSet;
-import org.faktorips.runtime.internal.Range;
 import org.faktorips.runtime.IProductComponent;
 import org.faktorips.runtime.IModifiableRuntimeRepository;
 import org.faktorips.runtime.internal.DateTime;
@@ -137,8 +136,8 @@ public class HomeProduct extends ProductComponent {
 	 * @generated
 	 */
 	@IpsAllowedValues("allowedPaymentModes")
-	public static final ValueSet<Integer> MAX_ALLOWED_VALUES_FOR_ALLOWED_PAYMENT_MODES = new UnrestrictedValueSet<>(
-			false);
+	public static final OrderedValueSet<Integer> MAX_ALLOWED_VALUES_FOR_ALLOWED_PAYMENT_MODES = new OrderedValueSet<>(
+			false, null, Integer.valueOf(1), Integer.valueOf(2), Integer.valueOf(4), Integer.valueOf(12));
 	/**
 	 * The default value for allowedPaymentModes.
 	 *
@@ -201,7 +200,7 @@ public class HomeProduct extends ProductComponent {
 	 * @generated
 	 */
 	@IpsDefaultValue("proposedSumInsuredPerSqm")
-	public static final Money DEFAULT_VALUE_FOR_PROPOSED_SUM_INSURED_PER_SQM = Money.valueOf("0.00 EUR");
+	public static final Money DEFAULT_VALUE_FOR_PROPOSED_SUM_INSURED_PER_SQM = Money.valueOf("900.00 EUR");
 	/**
 	 * The name of the property allowedRangeSumInsured.
 	 *
@@ -219,7 +218,7 @@ public class HomeProduct extends ProductComponent {
 	 */
 	@IpsAllowedValues("allowedRangeSumInsured")
 	public static final MoneyRange MAX_ALLOWED_RANGE_FOR_ALLOWED_RANGE_SUM_INSURED = MoneyRange
-			.valueOf(Money.valueOf("0.00 EUR"), Money.NULL, Money.NULL, false);
+			.valueOf(Money.valueOf("10.00 EUR"), Money.NULL, Money.NULL, false);
 	/**
 	 * The default value for allowedRangeSumInsured.
 	 *
@@ -228,7 +227,7 @@ public class HomeProduct extends ProductComponent {
 	 * @generated
 	 */
 	@IpsDefaultValue("allowedRangeSumInsured")
-	public static final Money DEFAULT_VALUE_FOR_ALLOWED_RANGE_SUM_INSURED = Money.valueOf("0.00 EUR");
+	public static final Money DEFAULT_VALUE_FOR_ALLOWED_RANGE_SUM_INSURED = Money.valueOf("100.00 EUR");
 	/**
 	 * The product component property ProductName.
 	 *
@@ -285,7 +284,7 @@ public class HomeProduct extends ProductComponent {
 	 *
 	 * @generated
 	 */
-	private Integer defaultValuePaymentMode = Integer.valueOf("0");
+	private Integer defaultValuePaymentMode = null;
 	/**
 	 * Allowed set of values for property paymentMode.
 	 *
@@ -293,8 +292,7 @@ public class HomeProduct extends ProductComponent {
 	 *
 	 * @generated
 	 */
-	private ValueSet<Integer> setOfAllowedValuesPaymentMode = HomeContract.MAX_ALLOWED_VALUES_FOR_PAYMENT_MODE;
-
+	private OrderedValueSet<Integer> allowedValuesForPaymentMode = HomeContract.MAX_ALLOWED_VALUES_FOR_PAYMENT_MODE;
 	/**
 	 * Member variable for the association HomeBaseCoverageType.
 	 *
@@ -416,7 +414,7 @@ public class HomeProduct extends ProductComponent {
 	 *
 	 * @generated
 	 */
-	@IpsAttribute(name = "allowedPaymentModes", kind = AttributeKind.CONSTANT, valueSetKind = ValueSetKind.AllValues)
+	@IpsAttribute(name = "allowedPaymentModes", kind = AttributeKind.CONSTANT, valueSetKind = ValueSetKind.Enum)
 	@IpsGenerated
 	public List<Integer> getAllowedPaymentModes() {
 		return new ArrayList<>(allowedPaymentModes);
@@ -612,7 +610,7 @@ public class HomeProduct extends ProductComponent {
 	@IpsAllowedValues("paymentMode")
 	@IpsGenerated
 	public ValueSet<Integer> getAllowedValuesForPaymentMode() {
-		return setOfAllowedValuesPaymentMode;
+		return allowedValuesForPaymentMode;
 	}
 
 	/**
@@ -627,22 +625,24 @@ public class HomeProduct extends ProductComponent {
 	 */
 	@IpsAllowedValuesSetter("paymentMode")
 	@IpsGenerated
-	public void setAllowedValuesForPaymentMode(ValueSet<Integer> setOfAllowedValuesPaymentMode) {
+	public void setAllowedValuesForPaymentMode(ValueSet<Integer> allowedValuesForPaymentMode) {
 		if (getRepository() != null && !getRepository().isModifiable()) {
 			throw new IllegalRepositoryModificationException();
 		}
-		this.setOfAllowedValuesPaymentMode = setOfAllowedValuesPaymentMode;
+		this.allowedValuesForPaymentMode = (OrderedValueSet<Integer>) allowedValuesForPaymentMode;
 	}
 
 	/**
 	 * Returns the referenced HomeBaseCoverageType or <code>null</code> if there is
 	 * no referenced HomeBaseCoverageType.
-	 * 
+	 *
 	 * @throws org.faktorips.runtime.ProductCmptNotFoundException if a product
 	 *                                                            component is
 	 *                                                            referenced but can
 	 *                                                            not be found.
+	 *
 	 * @since 1.0
+	 *
 	 * @generated
 	 */
 	@IpsAssociation(name = "HomeBaseCoverageType", pluralName = "", kind = AssociationKind.Composition, targetClass = HomeBaseCoverageType.class, min = 1, max = 1)
@@ -657,8 +657,9 @@ public class HomeProduct extends ProductComponent {
 
 	/**
 	 * Sets the new HomeBaseCoverageType.
-	 * 
+	 *
 	 * @since 1.0
+	 *
 	 * @generated
 	 */
 	@IpsAssociationAdder(association = "HomeBaseCoverageType")
@@ -673,8 +674,9 @@ public class HomeProduct extends ProductComponent {
 
 	/**
 	 * Sets the new HomeBaseCoverageType with the given cardinality.
-	 * 
+	 *
 	 * @since 1.0
+	 *
 	 * @generated
 	 */
 	@IpsAssociationAdder(association = "HomeBaseCoverageType", withCardinality = true)
@@ -690,8 +692,9 @@ public class HomeProduct extends ProductComponent {
 	/**
 	 * Returns the <code>ILink</code> to the HomeBaseCoverageType or
 	 * <code>null</code>, if no object is referenced.
-	 * 
+	 *
 	 * @since 1.0
+	 *
 	 * @generated
 	 */
 	@IpsAssociationLinks(association = "HomeBaseCoverageType")
@@ -703,8 +706,9 @@ public class HomeProduct extends ProductComponent {
 	/**
 	 * Returns the <code>ILink</code> to the HomeBaseCoverageType at the indicated
 	 * index.
-	 * 
+	 *
 	 * @since 1.0
+	 *
 	 * @generated
 	 */
 	@IpsGenerated
@@ -718,8 +722,9 @@ public class HomeProduct extends ProductComponent {
 	/**
 	 * Returns the cardinality for the number of allowed instanced for
 	 * HomeBaseCoverage.
-	 * 
+	 *
 	 * @since 1.0
+	 *
 	 * @generated
 	 */
 	@IpsGenerated
@@ -841,8 +846,6 @@ public class HomeProduct extends ProductComponent {
 		Element valueSetElement = configMap
 				.get(ValueToXmlHelper.CONFIGURED_VALUE_SET_PREFIX + HomeContract.PROPERTY_PAYMENTMODE);
 		if (valueSetElement != null) {
-			setOfAllowedValuesPaymentMode = ValueToXmlHelper.getUnrestrictedValueSet(valueSetElement,
-					ValueToXmlHelper.XML_TAG_VALUE_SET);
 			EnumValues values = ValueToXmlHelper.getEnumValueSetFromElement(valueSetElement,
 					ValueToXmlHelper.XML_TAG_VALUE_SET);
 			if (values != null) {
@@ -851,16 +854,7 @@ public class HomeProduct extends ProductComponent {
 					enumValues.add(
 							IpsStringUtils.isEmpty(values.getValue(i)) ? null : Integer.valueOf(values.getValue(i)));
 				}
-				setOfAllowedValuesPaymentMode = new OrderedValueSet<>(enumValues, values.containsNull(), null);
-			}
-			Range range = ValueToXmlHelper.getRangeFromElement(valueSetElement, ValueToXmlHelper.XML_TAG_VALUE_SET);
-			if (range != null) {
-				if (range.isEmpty()) {
-					setOfAllowedValuesPaymentMode = IntegerRange.empty();
-				} else {
-					setOfAllowedValuesPaymentMode = IntegerRange.valueOf(range.getLower(), range.getUpper(),
-							range.getStep(), range.containsNull());
-				}
+				allowedValuesForPaymentMode = new OrderedValueSet<>(enumValues, values.containsNull(), null);
 			}
 		}
 	}
@@ -916,7 +910,7 @@ public class HomeProduct extends ProductComponent {
 
 	/**
 	 * {@inheritDoc}
-	 * 
+	 *
 	 * @generated
 	 */
 	@Override
@@ -930,7 +924,7 @@ public class HomeProduct extends ProductComponent {
 
 	/**
 	 * {@inheritDoc}
-	 * 
+	 *
 	 * @generated
 	 */
 	@Override

@@ -95,8 +95,9 @@ public class HomeBaseCoverageType extends ProductComponent {
 
 	/**
 	 * Returns the value of name.
-	 * 
+	 *
 	 * @since 1.0
+	 *
 	 * @generated
 	 */
 	@IpsAttribute(name = "name", kind = AttributeKind.CONSTANT, valueSetKind = ValueSetKind.AllValues)
@@ -107,8 +108,9 @@ public class HomeBaseCoverageType extends ProductComponent {
 
 	/**
 	 * Sets the value of attribute name.
-	 * 
+	 *
 	 * @since 1.0
+	 *
 	 * @generated
 	 */
 	@IpsAttributeSetter("name")
@@ -122,8 +124,9 @@ public class HomeBaseCoverageType extends ProductComponent {
 
 	/**
 	 * Sets the value of attribute name.
-	 * 
+	 *
 	 * @since 1.0
+	 *
 	 * @generated
 	 */
 	@IpsGenerated

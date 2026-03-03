@@ -13,6 +13,7 @@ import org.faktorips.runtime.IConfigurableModelObject;
 import org.faktorips.valueset.IntegerRange;
 import org.faktorips.runtime.model.annotation.IpsAllowedValues;
 import org.faktorips.runtime.model.annotation.IpsDefaultValue;
+import org.faktorips.valueset.OrderedValueSet;
 import org.faktorips.valueset.ValueSet;
 import org.faktorips.valueset.UnrestrictedValueSet;
 import org.faktorips.runtime.model.annotation.IpsAttribute;
@@ -116,7 +117,8 @@ public class HomeContract extends AbstractModelObject
 	 * @generated
 	 */
 	@IpsAllowedValues("paymentMode")
-	public static final ValueSet<Integer> MAX_ALLOWED_VALUES_FOR_PAYMENT_MODE = new UnrestrictedValueSet<>(true);
+	public static final OrderedValueSet<Integer> MAX_ALLOWED_VALUES_FOR_PAYMENT_MODE = new OrderedValueSet<>(false,
+			null, Integer.valueOf(1), Integer.valueOf(2), Integer.valueOf(4), Integer.valueOf(12));
 	/**
 	 * The default value for paymentMode.
 	 *
@@ -125,7 +127,7 @@ public class HomeContract extends AbstractModelObject
 	 * @generated
 	 */
 	@IpsDefaultValue("paymentMode")
-	public static final Integer DEFAULT_VALUE_FOR_PAYMENT_MODE = Integer.valueOf("0");
+	public static final Integer DEFAULT_VALUE_FOR_PAYMENT_MODE = null;
 	/**
 	 * The name of the property zipcode.
 	 *
@@ -168,7 +170,8 @@ public class HomeContract extends AbstractModelObject
 	 * @generated
 	 */
 	@IpsAllowedValues("ratingDistrict")
-	public static final ValueSet<String> MAX_ALLOWED_VALUES_FOR_RATING_DISTRICT = new UnrestrictedValueSet<>(true);
+	public static final OrderedValueSet<String> MAX_ALLOWED_VALUES_FOR_RATING_DISTRICT = new OrderedValueSet<>(false,
+			null, "I", "II", "III", "IV", "V");
 	/**
 	 * The name of the property livingSpace.
 	 *
@@ -205,14 +208,15 @@ public class HomeContract extends AbstractModelObject
 	 */
 	public static final String PROPERTY_PROPOSEDSUMINSURED = "proposedSumInsured";
 	/**
-	 * Max allowed values for property proposedSumInsured.
+	 * Max allowed range for the property proposedSumInsured.
 	 *
 	 * @since 1.0
 	 *
 	 * @generated
 	 */
 	@IpsAllowedValues("proposedSumInsured")
-	public static final ValueSet<Money> MAX_ALLOWED_VALUES_FOR_PROPOSED_SUM_INSURED = new UnrestrictedValueSet<>(false);
+	public static final MoneyRange MAX_ALLOWED_RANGE_FOR_PROPOSED_SUM_INSURED = MoneyRange
+			.valueOf(Money.valueOf("100.00 EUR"), Money.valueOf("10000.00 EUR"), Money.NULL, false);
 	/**
 	 * The name of the property sumInsured.
 	 *
@@ -343,7 +347,7 @@ public class HomeContract extends AbstractModelObject
 	 *
 	 * @generated
 	 */
-	@IpsAttribute(name = "paymentMode", kind = AttributeKind.CHANGEABLE, valueSetKind = ValueSetKind.AllValues)
+	@IpsAttribute(name = "paymentMode", kind = AttributeKind.CHANGEABLE, valueSetKind = ValueSetKind.Enum)
 	@IpsConfiguredAttribute(changingOverTime = false)
 	@IpsGenerated
 	public Integer getPaymentMode() {
@@ -455,7 +459,7 @@ public class HomeContract extends AbstractModelObject
 	}
 
 	/**
-	 * Returns the set of allowed values for the property proposedSumInsured.
+	 * Returns the range of allowed values for the property proposedSumInsured.
 	 *
 	 * @since 1.0
 	 *
@@ -464,7 +468,7 @@ public class HomeContract extends AbstractModelObject
 	@IpsAllowedValues("proposedSumInsured")
 	@IpsGenerated
 	public ValueSet<Money> getAllowedValuesForProposedSumInsured() {
-		return MAX_ALLOWED_VALUES_FOR_PROPOSED_SUM_INSURED;
+		return MAX_ALLOWED_RANGE_FOR_PROPOSED_SUM_INSURED;
 	}
 
 	/**
@@ -1173,7 +1177,7 @@ public class HomeContract extends AbstractModelObject
 	 *
 	 * @restrainedmodifiable
 	 */
-	@IpsAttribute(name = "proposedSumInsured", kind = AttributeKind.DERIVED_ON_THE_FLY, valueSetKind = ValueSetKind.AllValues)
+	@IpsAttribute(name = "proposedSumInsured", kind = AttributeKind.DERIVED_ON_THE_FLY, valueSetKind = ValueSetKind.Range)
 	@IpsGenerated
 	public Money getProposedSumInsured() {
 		// begin-user-code
@@ -1231,7 +1235,7 @@ public class HomeContract extends AbstractModelObject
 	 *
 	 * @restrainedmodifiable
 	 */
-	@IpsAttribute(name = "ratingDistrict", kind = AttributeKind.DERIVED_ON_THE_FLY, valueSetKind = ValueSetKind.AllValues)
+	@IpsAttribute(name = "ratingDistrict", kind = AttributeKind.DERIVED_ON_THE_FLY, valueSetKind = ValueSetKind.Enum)
 	@IpsGenerated
 	public String getRatingDistrict() {
 		// begin-user-code
