@@ -1,36 +1,36 @@
 package org.faktorips.tutorial.model.home;
 
-import org.faktorips.runtime.model.annotation.IpsProductCmptType;
-import org.faktorips.runtime.model.annotation.IpsAttributes;
-import org.faktorips.runtime.model.annotation.IpsDocumented;
-import org.faktorips.runtime.internal.ProductComponent;
-import org.faktorips.runtime.model.annotation.IpsAllowedValues;
-import org.faktorips.valueset.ValueSet;
-import org.faktorips.valueset.UnrestrictedValueSet;
-import org.faktorips.runtime.model.annotation.IpsDefaultValue;
-import java.util.List;
-import org.faktorips.values.ListUtil;
-import org.faktorips.valueset.IntegerRange;
-import org.faktorips.values.Money;
-import org.faktorips.valueset.MoneyRange;
-import org.faktorips.valueset.OrderedValueSet;
-import org.faktorips.runtime.IRuntimeRepository;
-import org.faktorips.runtime.IValidationContext;
-import org.faktorips.runtime.model.annotation.IpsAttribute;
-import org.faktorips.runtime.model.type.AttributeKind;
-import org.faktorips.runtime.model.type.ValueSetKind;
-import org.faktorips.runtime.model.annotation.IpsAttributeSetter;
-import org.faktorips.runtime.IllegalRepositoryModificationException;
 import java.util.ArrayList;
-import org.w3c.dom.Element;
+import java.util.List;
 import java.util.Map;
-import org.faktorips.runtime.internal.ValueToXmlHelper;
-import org.faktorips.runtime.internal.IpsStringUtils;
-import org.faktorips.runtime.internal.MultiValueXmlHelper;
+
 import org.faktorips.runtime.IConfigurableModelObject;
 import org.faktorips.runtime.IModifiableRuntimeRepository;
-import org.faktorips.runtime.internal.DateTime;
+import org.faktorips.runtime.IRuntimeRepository;
+import org.faktorips.runtime.IValidationContext;
+import org.faktorips.runtime.IllegalRepositoryModificationException;
 import org.faktorips.runtime.annotation.IpsGenerated;
+import org.faktorips.runtime.internal.DateTime;
+import org.faktorips.runtime.internal.IpsStringUtils;
+import org.faktorips.runtime.internal.MultiValueXmlHelper;
+import org.faktorips.runtime.internal.ProductComponent;
+import org.faktorips.runtime.internal.ValueToXmlHelper;
+import org.faktorips.runtime.model.annotation.IpsAllowedValues;
+import org.faktorips.runtime.model.annotation.IpsAttribute;
+import org.faktorips.runtime.model.annotation.IpsAttributeSetter;
+import org.faktorips.runtime.model.annotation.IpsAttributes;
+import org.faktorips.runtime.model.annotation.IpsDefaultValue;
+import org.faktorips.runtime.model.annotation.IpsDocumented;
+import org.faktorips.runtime.model.annotation.IpsProductCmptType;
+import org.faktorips.runtime.model.type.AttributeKind;
+import org.faktorips.runtime.model.type.ValueSetKind;
+import org.faktorips.values.ListUtil;
+import org.faktorips.values.Money;
+import org.faktorips.valueset.IntegerRange;
+import org.faktorips.valueset.MoneyRange;
+import org.faktorips.valueset.UnrestrictedValueSet;
+import org.faktorips.valueset.ValueSet;
+import org.w3c.dom.Element;
 
 /**
  * Implementation for HomeProduct.
