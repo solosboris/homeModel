@@ -942,7 +942,11 @@ public class HomeContract extends AbstractModelObject implements IDeltaSupport, 
 	public Money getProposedSumInsured() {
 		// begin-user-code
 		// TODO: later we'll implement this with a product data lookup
-		return Money.euro(650).multiply(livingSpace != null ? livingSpace.intValue() : 0);
+		return Money.euro(650)
+				.multiply(
+					livingSpace != null ?
+							livingSpace.intValue() : 0
+				);
 		// end-user-code
 	}
 
