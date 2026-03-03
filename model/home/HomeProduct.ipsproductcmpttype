@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<ProductCmptType2 xmlns="http://www.faktorzehn.org" changingOverTime="false" since="1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.faktorzehn.org https://doc.faktorzehn.org/schema/faktor-ips/26.1/ProductCmptType2.xsd" xml:space="preserve">
+<ProductCmptType2 xmlns="http://www.faktorzehn.org" changingOverTime="false" configurationForPolicyCmptType="true" policyCmptType="home.HomeContract" since="1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.faktorzehn.org https://doc.faktorzehn.org/schema/faktor-ips/26.1/ProductCmptType2.xsd" xml:space="preserve">
  <Label locale="en"/>
  <Description locale="en"/>
  <Attribute changingOverTime="false" datatype="String" modifier="published" name="productName" since="1.0" visible="true">
@@ -26,7 +26,7 @@
    <AllValues containsNull="false"/>
   </ValueSet>
  </Attribute>
- <Attribute changingOverTime="false" datatype="Integer" modifier="published" name="allowingRangeLivingSpace" since="1.0" visible="true">
+ <Attribute changingOverTime="false" datatype="Integer" modifier="published" name="allowedRangeLivingSpace" since="1.0" visible="true">
   <DefaultValue isNull="true"/>
   <Label locale="en"/>
   <Description locale="en"/>
@@ -38,7 +38,7 @@
    </Range>
   </ValueSet>
  </Attribute>
- <Attribute changingOverTime="false" datatype="Money" modifier="published" name="prognoseSumInsuredPerSqm" since="1.0" visible="true">
+ <Attribute changingOverTime="false" datatype="Money" modifier="published" name="proposedSumInsuredPerSqm" since="1.0" visible="true">
   <DefaultValue>0.00 EUR</DefaultValue>
   <Label locale="en"/>
   <Description locale="en"/>
@@ -58,6 +58,10 @@
    </Range>
   </ValueSet>
  </Attribute>
+ <Association associationType="aggr" changingOverTime="false" maxCardinality="1" minCardinality="1" modifier="published" relevant="true" since="1.0" target="home.HomeBaseCoverageType" targetRoleSingular="HomeBaseCoverageType">
+  <Label locale="en"/>
+  <Description locale="en"/>
+ </Association>
  <Category defaultForProductCmptTypeAttributes="true" name="Attributes" position="left">
   <Label locale="en"/>
   <Description locale="en"/>

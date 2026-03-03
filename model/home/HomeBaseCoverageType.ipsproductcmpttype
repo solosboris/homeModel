@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ProductCmptType2 xmlns="http://www.faktorzehn.org" changingOverTime="false" configurationForPolicyCmptType="true" policyCmptType="home.HomeBaseCoverage" since="1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.faktorzehn.org https://doc.faktorzehn.org/schema/faktor-ips/26.1/ProductCmptType2.xsd" xml:space="preserve">
+ <Label locale="en"/>
+ <Description locale="en"/>
+ <Attribute changingOverTime="false" datatype="String" modifier="published" name="name" since="1.0" visible="true">
+  <DefaultValue isNull="true"/>
+  <Label locale="en"/>
+  <Description locale="en"/>
+  <ValueSet>
+   <AllValues containsNull="false"/>
+  </ValueSet>
+ </Attribute>
+ <Category defaultForProductCmptTypeAttributes="true" name="Attributes" position="left">
+  <Label locale="en"/>
+  <Description locale="en"/>
+ </Category>
+ <Category defaultForFormulaSignatureDefinitions="true" defaultForTableStructureUsages="true" name="Tables and Formulas" position="left">
+  <Label locale="en"/>
+  <Description locale="en"/>
+ </Category>
+ <Category defaultForValidationRules="true" name="Validation Rules" position="left">
+  <Label locale="en"/>
+  <Description locale="en"/>
+ </Category>
+ <Category defaultForPolicyCmptTypeAttributes="true" name="Defaults and Value Sets" position="right">
+  <Label locale="en"/>
+  <Description locale="en"/>
+ </Category>
+</ProductCmptType2>

@@ -3,6 +3,8 @@ package org.faktorips.tutorial.model.home;
 import org.faktorips.runtime.IModifiableRuntimeRepository;
 import java.util.List;
 import org.faktorips.values.Money;
+import org.faktorips.valueset.ValueSet;
+import org.faktorips.runtime.CardinalityRange;
 import org.faktorips.runtime.annotation.IpsGenerated;
 
 /**
@@ -88,28 +90,28 @@ public class HomeProductBuilder {
 	}
 
 	/**
-	 * Sets the value of attribute allowingRangeLivingSpace.
+	 * Sets the value of attribute allowedRangeLivingSpace.
 	 *
 	 * @since 1.0
 	 *
 	 * @generated
 	 */
 	@IpsGenerated
-	public HomeProductBuilder allowingRangeLivingSpace(Integer allowingRangeLivingSpace) {
-		homeProduct.setAllowingRangeLivingSpace(allowingRangeLivingSpace);
+	public HomeProductBuilder allowedRangeLivingSpace(Integer allowedRangeLivingSpace) {
+		homeProduct.setAllowedRangeLivingSpace(allowedRangeLivingSpace);
 		return this;
 	}
 
 	/**
-	 * Sets the value of attribute prognoseSumInsuredPerSqm.
+	 * Sets the value of attribute proposedSumInsuredPerSqm.
 	 *
 	 * @since 1.0
 	 *
 	 * @generated
 	 */
 	@IpsGenerated
-	public HomeProductBuilder prognoseSumInsuredPerSqm(Money prognoseSumInsuredPerSqm) {
-		homeProduct.setPrognoseSumInsuredPerSqm(prognoseSumInsuredPerSqm);
+	public HomeProductBuilder proposedSumInsuredPerSqm(Money proposedSumInsuredPerSqm) {
+		homeProduct.setProposedSumInsuredPerSqm(proposedSumInsuredPerSqm);
 		return this;
 	}
 
@@ -123,6 +125,35 @@ public class HomeProductBuilder {
 	@IpsGenerated
 	public HomeProductBuilder allowedRangeSumInsured(Money allowedRangeSumInsured) {
 		homeProduct.setAllowedRangeSumInsured(allowedRangeSumInsured);
+		return this;
+	}
+
+	/**
+	 * Sets the default value for paymentMode.
+	 *
+	 * @since 1.0
+	 *
+	 * @generated
+	 */
+	@IpsGenerated
+	public HomeProductBuilder paymentModeDefault(Integer paymentMode) {
+		homeProduct.setDefaultValuePaymentMode(paymentMode);
+		return this;
+	}
+
+	/**
+	 * Sets the set of allowed values for the property paymentMode.
+	 *
+	 * @throws ClassCastException if the type of value set does not match the
+	 *                            property's configuration.
+	 *
+	 * @since 1.0
+	 *
+	 * @generated
+	 */
+	@IpsGenerated
+	public HomeProductBuilder paymentModeAllowedValues(ValueSet<Integer> paymentMode) {
+		homeProduct.setAllowedValuesForPaymentMode(paymentMode);
 		return this;
 	}
 
@@ -165,6 +196,284 @@ public class HomeProductBuilder {
 	@IpsGenerated
 	public static HomeProductBuilder from(HomeProduct product, IModifiableRuntimeRepository runtimeRepository) {
 		return new HomeProductBuilder(product, runtimeRepository);
+	}
+
+	/**
+	 * Returns an {@link AssociationBuilder} to build a target object and add
+	 * directly to a specified association. With the {@link AssociationBuilder} you
+	 * get the builder of the target object for further processing. Use the method
+	 * {@link #add()} if you want to create multiple target objects and always
+	 * return to this builder instead of the target builder.
+	 * 
+	 * @see #add()
+	 * @generated
+	 */
+	@IpsGenerated
+	public AssociationBuilder associate() {
+		return new AssociationBuilder(this);
+	}
+
+	/**
+	 * Returns an {@link AddAssociationBuilder} to build a target object and add
+	 * directly to a specified association. With the {@link AddAssociationBuilder}
+	 * you always could return to this builder for further processing. Use the
+	 * method {@link #associate()} if you want to have the builder of the target
+	 * object.
+	 * 
+	 * @see #associate()
+	 * @generated
+	 */
+	@IpsGenerated
+	public AddAssociationBuilder add() {
+		return new AddAssociationBuilder(this);
+	}
+
+	/**
+	 * This class wraps setter methods for associations. Methods in this class
+	 * returns a builder for the target class.
+	 *
+	 * @generated
+	 */
+	public static class AssociationBuilder {
+
+		/**
+		 * @generated
+		 */
+		private HomeProductBuilder productBuilder;
+
+		/**
+		 * @generated
+		 */
+		protected AssociationBuilder(HomeProductBuilder productBuilder) {
+			this.productBuilder = productBuilder;
+		}
+
+		/**
+		 * Gets a instance of a subclass of HomeBaseCoverageType with the ID of the
+		 * product component and sets it as HomeBaseCoverageType.
+		 *
+		 * @generated
+		 */
+		public <T extends HomeBaseCoverageTypeBuilder> T homeBaseCoverageType(T targetBuilder) {
+			getResult().setHomeBaseCoverageType(targetBuilder.getResult());
+			return targetBuilder;
+		}
+
+		/**
+		 * Gets a instance of a subclass of HomeBaseCoverageType with the ID of the
+		 * product component and sets it as HomeBaseCoverageType.
+		 *
+		 * @generated
+		 */
+		public <T extends HomeBaseCoverageTypeBuilder> T homeBaseCoverageType(T targetBuilder,
+				CardinalityRange cardinality) {
+			getResult().setHomeBaseCoverageType(targetBuilder.getResult(), cardinality);
+			return targetBuilder;
+		}
+
+		/**
+		 * Gets a instance of HomeBaseCoverageType with the ID of the product component
+		 * and sets it as HomeBaseCoverageType.
+		 *
+		 * @generated
+		 */
+		public HomeBaseCoverageTypeBuilder homeBaseCoverageType(String productCmptId) {
+			HomeBaseCoverageTypeBuilder targetBuilder = HomeBaseCoverageType.builder(getRepository(), productCmptId);
+			getResult().setHomeBaseCoverageType(targetBuilder.getResult());
+			return targetBuilder;
+		}
+
+		/**
+		 * Generates a new Instance of HomeBaseCoverageType with the IDs and sets it as
+		 * HomeBaseCoverageType.
+		 *
+		 * @generated
+		 */
+		public HomeBaseCoverageTypeBuilder homeBaseCoverageType(String id, String kindId, String versionId) {
+			HomeBaseCoverageTypeBuilder targetBuilder = HomeBaseCoverageType.builder(getRepository(), id, kindId,
+					versionId);
+			getResult().setHomeBaseCoverageType(targetBuilder.getResult());
+			return targetBuilder;
+		}
+
+		/**
+		 * Gets a instance of HomeBaseCoverageType with the ID of the product component
+		 * and sets it as HomeBaseCoverageType.
+		 *
+		 * @generated
+		 */
+		public HomeBaseCoverageTypeBuilder homeBaseCoverageType(String productCmptId, CardinalityRange cardinality) {
+			HomeBaseCoverageTypeBuilder targetBuilder = HomeBaseCoverageType.builder(getRepository(), productCmptId);
+			getResult().setHomeBaseCoverageType(targetBuilder.getResult(), cardinality);
+			return targetBuilder;
+		}
+
+		/**
+		 * Generates a new Instance of HomeBaseCoverageType with the IDs and sets it as
+		 * HomeBaseCoverageType.
+		 *
+		 * @generated
+		 */
+		public HomeBaseCoverageTypeBuilder homeBaseCoverageType(String id, String kindId, String versionId,
+				CardinalityRange cardinality) {
+			HomeBaseCoverageTypeBuilder targetBuilder = HomeBaseCoverageType.builder(getRepository(), id, kindId,
+					versionId);
+			getResult().setHomeBaseCoverageType(targetBuilder.getResult(), cardinality);
+			return targetBuilder;
+		}
+
+		/**
+		 * @generated
+		 */
+		protected HomeProduct getResult() {
+			return productBuilder.getResult();
+		}
+
+		/**
+		 * @generated
+		 */
+		protected IModifiableRuntimeRepository getRepository() {
+			return productBuilder.getRepository();
+		}
+	}
+
+	/**
+	 * This class wraps setter methods for associations. Methods in this class
+	 * return the original HomeProductBuilder.
+	 *
+	 * @generated
+	 */
+	public static class AddAssociationBuilder {
+
+		/**
+		 * @generated
+		 */
+		private HomeProductBuilder productBuilder;
+
+		/**
+		 * @generated
+		 */
+		protected AddAssociationBuilder(HomeProductBuilder productBuilder) {
+			this.productBuilder = productBuilder;
+		}
+
+		/**
+		 * Sets a existing instance of HomeBaseCoverageType as the target of the
+		 * association HomeBaseCoverageType.
+		 *
+		 * @generated
+		 */
+		public HomeProductBuilder homeBaseCoverageType(HomeBaseCoverageType targetProduct) {
+			getResult().setHomeBaseCoverageType(targetProduct);
+			return done();
+		}
+
+		/**
+		 * Sets a existing instance of HomeBaseCoverageType as the target of the
+		 * association HomeBaseCoverageType.
+		 *
+		 * @generated
+		 */
+		public HomeProductBuilder homeBaseCoverageType(HomeBaseCoverageType targetProduct,
+				CardinalityRange cardinality) {
+			getResult().setHomeBaseCoverageType(targetProduct, cardinality);
+			return done();
+		}
+
+		/**
+		 * Gets a instance of a subclass of HomeBaseCoverageType with the ID of the
+		 * product component and sets it as HomeBaseCoverageType.
+		 *
+		 * @generated
+		 */
+		public HomeProductBuilder homeBaseCoverageType(HomeBaseCoverageTypeBuilder targetBuilder) {
+			getResult().setHomeBaseCoverageType(targetBuilder.getResult());
+			return done();
+		}
+
+		/**
+		 * Gets a instance of a subclass of HomeBaseCoverageType with the ID of the
+		 * product component and sets it as HomeBaseCoverageType.
+		 *
+		 * @generated
+		 */
+		public HomeProductBuilder homeBaseCoverageType(HomeBaseCoverageTypeBuilder targetBuilder,
+				CardinalityRange cardinality) {
+			getResult().setHomeBaseCoverageType(targetBuilder.getResult(), cardinality);
+			return done();
+		}
+
+		/**
+		 * Gets a instance of HomeBaseCoverageType with the ID of the product component
+		 * and sets it as HomeBaseCoverageType.
+		 *
+		 * @generated
+		 */
+		public HomeProductBuilder homeBaseCoverageType(String productCmptId) {
+			HomeBaseCoverageTypeBuilder targetBuilder = HomeBaseCoverageType.builder(getRepository(), productCmptId);
+			getResult().setHomeBaseCoverageType(targetBuilder.getResult());
+			return done();
+		}
+
+		/**
+		 * Generates a new Instance of HomeBaseCoverageType with the IDs and sets it as
+		 * HomeBaseCoverageType.
+		 *
+		 * @generated
+		 */
+		public HomeProductBuilder homeBaseCoverageType(String id, String kindId, String versionId) {
+			HomeBaseCoverageTypeBuilder targetBuilder = HomeBaseCoverageType.builder(getRepository(), id, kindId,
+					versionId);
+			getResult().setHomeBaseCoverageType(targetBuilder.getResult());
+			return done();
+		}
+
+		/**
+		 * Gets a instance of HomeBaseCoverageType with the ID of the product component
+		 * and sets it as HomeBaseCoverageType.
+		 *
+		 * @generated
+		 */
+		public HomeProductBuilder homeBaseCoverageType(String productCmptId, CardinalityRange cardinality) {
+			HomeBaseCoverageTypeBuilder targetBuilder = HomeBaseCoverageType.builder(getRepository(), productCmptId);
+			getResult().setHomeBaseCoverageType(targetBuilder.getResult(), cardinality);
+			return done();
+		}
+
+		/**
+		 * Generates a new Instance of HomeBaseCoverageType with the IDs and sets it as
+		 * HomeBaseCoverageType.
+		 *
+		 * @generated
+		 */
+		public HomeProductBuilder homeBaseCoverageType(String id, String kindId, String versionId,
+				CardinalityRange cardinality) {
+			HomeBaseCoverageTypeBuilder targetBuilder = HomeBaseCoverageType.builder(getRepository(), id, kindId,
+					versionId);
+			getResult().setHomeBaseCoverageType(targetBuilder.getResult(), cardinality);
+			return done();
+		}
+
+		/**
+		 * @generated
+		 */
+		protected HomeProductBuilder done() {
+			return productBuilder;
+		}
+
+		/**
+		 * @generated
+		 */
+		protected HomeProduct getResult() {
+			return productBuilder.getResult();
+		}
+
+		/**
+		 * @generated
+		 */
+		protected IModifiableRuntimeRepository getRepository() {
+			return productBuilder.getRepository();
+		}
 	}
 
 }

@@ -2,12 +2,15 @@ package org.faktorips.tutorial.model.home;
 
 import org.faktorips.runtime.model.annotation.IpsPolicyCmptType;
 import org.faktorips.runtime.model.annotation.IpsAssociations;
+import org.faktorips.runtime.model.annotation.IpsConfiguredBy;
 import org.faktorips.runtime.model.annotation.IpsDocumented;
 import org.faktorips.runtime.internal.AbstractModelObject;
 import org.faktorips.runtime.IDeltaSupport;
 import org.faktorips.runtime.ICopySupport;
 import org.faktorips.runtime.IVisitorSupport;
 import org.faktorips.runtime.IDependantObject;
+import org.faktorips.runtime.IConfigurableModelObject;
+import org.faktorips.runtime.internal.ProductConfiguration;
 import org.faktorips.runtime.model.annotation.IpsAssociation;
 import org.faktorips.runtime.model.type.AssociationKind;
 import org.faktorips.runtime.model.annotation.IpsInverseAssociation;
@@ -15,6 +18,8 @@ import org.faktorips.runtime.model.annotation.IpsAssociationAdder;
 import org.w3c.dom.Element;
 import org.faktorips.runtime.IModelObjectDelta;
 import org.faktorips.runtime.IModelObject;
+import org.faktorips.runtime.IProductComponent;
+import java.util.Calendar;
 import org.faktorips.runtime.IDeltaComputationOptions;
 import org.faktorips.runtime.internal.ModelObjectDelta;
 import java.util.Map;
@@ -23,6 +28,8 @@ import org.faktorips.runtime.IModelObjectVisitor;
 import org.faktorips.runtime.MessageList;
 import org.faktorips.runtime.IValidationContext;
 import org.faktorips.runtime.IRuntimeRepository;
+import org.faktorips.runtime.IObjectReferenceStore;
+import org.faktorips.runtime.internal.XmlCallback;
 import org.faktorips.runtime.annotation.IpsGenerated;
 
 /**
@@ -34,9 +41,10 @@ import org.faktorips.runtime.annotation.IpsGenerated;
  */
 @IpsPolicyCmptType(name = "home.HomeBaseCoverage")
 @IpsAssociations({ "HomeContract" })
+@IpsConfiguredBy(HomeBaseCoverageType.class)
 @IpsDocumented(bundleName = "org.faktorips.tutorial.model.model-label-and-descriptions", defaultLocale = "en")
 public class HomeBaseCoverage extends AbstractModelObject
-		implements IDeltaSupport, ICopySupport, IVisitorSupport, IDependantObject {
+		implements IDeltaSupport, ICopySupport, IVisitorSupport, IDependantObject, IConfigurableModelObject {
 
 	/**
 	 * The name of the association homeContract.
@@ -46,6 +54,12 @@ public class HomeBaseCoverage extends AbstractModelObject
 	 * @generated
 	 */
 	public static final String ASSOCIATION_HOME_CONTRACT = "homeContract";
+	/**
+	 * References the current product configuration.
+	 *
+	 * @generated
+	 */
+	private ProductConfiguration productConfiguration;
 	/**
 	 * Member variable for the parent object: HomeContract.
 	 *
@@ -65,6 +79,20 @@ public class HomeBaseCoverage extends AbstractModelObject
 	@IpsGenerated
 	public HomeBaseCoverage() {
 		super();
+		productConfiguration = new ProductConfiguration();
+	}
+
+	/**
+	 * Creates a new HomeBaseCoverage.
+	 *
+	 * @since 1.0
+	 *
+	 * @generated
+	 */
+	@IpsGenerated
+	public HomeBaseCoverage(HomeBaseCoverageType productCmpt) {
+		super();
+		productConfiguration = new ProductConfiguration(productCmpt);
 	}
 
 	/**
@@ -99,6 +127,7 @@ public class HomeBaseCoverage extends AbstractModelObject
 					toString(), newParent.toString(), parent.toString()));
 		}
 		this.homeContract = newParent;
+		effectiveFromHasChanged();
 	}
 
 	/**
@@ -106,10 +135,116 @@ public class HomeBaseCoverage extends AbstractModelObject
 	 *
 	 * @restrainedmodifiable
 	 */
+	@Override
 	@IpsGenerated
 	public void initialize() {
 		// begin-user-code
 		// end-user-code
+	}
+
+	/**
+	 * Returns the HomeBaseCoverageType that configures this object.
+	 *
+	 * @generated
+	 */
+	@IpsGenerated
+	public HomeBaseCoverageType getHomeBaseCoverageType() {
+		return (HomeBaseCoverageType) getProductComponent();
+	}
+
+	/**
+	 * Sets the new HomeBaseCoverageType that configures this object.
+	 *
+	 * @param homeBaseCoverageType                   The new HomeBaseCoverageType.
+	 * @param initPropertiesWithConfiguratedDefaults <code>true</code> if the
+	 *                                               properties should be
+	 *                                               initialized with the defaults
+	 *                                               defined in the
+	 *                                               HomeBaseCoverageType.
+	 *
+	 * @generated
+	 */
+	@IpsGenerated
+	public void setHomeBaseCoverageType(HomeBaseCoverageType homeBaseCoverageType,
+			boolean initPropertiesWithConfiguratedDefaults) {
+		setProductComponent(homeBaseCoverageType);
+		if (initPropertiesWithConfiguratedDefaults) {
+			initialize();
+		}
+	}
+
+	/**
+	 * {@inheritDoc}
+	 *
+	 * @generated
+	 */
+	@Override
+	@IpsGenerated
+	public IProductComponent getProductComponent() {
+		return productConfiguration.getProductComponent();
+	}
+
+	/**
+	 * Sets the current product component.
+	 *
+	 * @generated
+	 */
+	@Override
+	@IpsGenerated
+	public void setProductComponent(IProductComponent productComponent) {
+		productConfiguration.setProductComponent(productComponent);
+	}
+
+	/**
+	 * This method is called when the effective from date has changed, so that the
+	 * reference to the product component generation can be cleared. If this policy
+	 * component contains child components, this method will also clear the
+	 * reference to their product component generations.
+	 * <p>
+	 * The product component generation is cleared if and only if there is a new
+	 * effective from date. If {@link #getEffectiveFromAsCalendar()} returns
+	 * <code>null</code> the product component generation is not reset, for example
+	 * if this model object was removed from its parent.
+	 * <p>
+	 * Clients may change the behavior of resetting the product component by
+	 * overwriting {@link #resetProductCmptGenerationAfterEffectiveFromHasChanged()}
+	 * instead of this method.
+	 *
+	 * @generated
+	 */
+	@IpsGenerated
+	public void effectiveFromHasChanged() {
+		if (getEffectiveFromAsCalendar() != null) {
+			resetProductCmptGenerationAfterEffectiveFromHasChanged();
+		}
+	}
+
+	/**
+	 * Clears the product component generation.
+	 * <p>
+	 * This method can be overwritten to affect the behavior in case of an
+	 * effective-date change.
+	 *
+	 * @generated
+	 */
+	@IpsGenerated
+	protected void resetProductCmptGenerationAfterEffectiveFromHasChanged() {
+		productConfiguration.resetProductCmptGeneration();
+	}
+
+	/**
+	 * {@inheritDoc}
+	 *
+	 * @generated
+	 */
+	@Override
+	@IpsGenerated
+	public Calendar getEffectiveFromAsCalendar() {
+		IModelObject parent = getParentModelObject();
+		if (parent instanceof IConfigurableModelObject) {
+			return ((IConfigurableModelObject) parent).getEffectiveFromAsCalendar();
+		}
+		return null;
 	}
 
 	/**
@@ -124,6 +259,24 @@ public class HomeBaseCoverage extends AbstractModelObject
 			return homeContract;
 		}
 		return null;
+	}
+
+	/**
+	 * {@inheritDoc}
+	 *
+	 * @generated
+	 */
+	@Override
+	@IpsGenerated
+	protected void initFromXml(Element objectEl, boolean initWithProductDefaultsBeforeReadingXmlData,
+			IRuntimeRepository productRepository, IObjectReferenceStore store, XmlCallback xmlCallback,
+			String currPath) {
+		productConfiguration.initFromXml(objectEl, productRepository);
+		if (initWithProductDefaultsBeforeReadingXmlData) {
+			initialize();
+		}
+		super.initFromXml(objectEl, initWithProductDefaultsBeforeReadingXmlData, productRepository, store, xmlCallback,
+				currPath);
 	}
 
 	/**
@@ -183,9 +336,21 @@ public class HomeBaseCoverage extends AbstractModelObject
 		if (newCopy == null) {
 			newCopy = new HomeBaseCoverage();
 			copyMap.put(this, newCopy);
+			newCopy.copyProductCmptAndGenerationInternal(this);
 			copyProperties(newCopy, copyMap);
 		}
 		return newCopy;
+	}
+
+	/**
+	 * Copies the product component and product component generation from the other
+	 * object.
+	 *
+	 * @generated
+	 */
+	@IpsGenerated
+	protected void copyProductCmptAndGenerationInternal(HomeBaseCoverage otherObject) {
+		productConfiguration.copy(otherObject.productConfiguration);
 	}
 
 	/**
@@ -260,13 +425,25 @@ public class HomeBaseCoverage extends AbstractModelObject
 	}
 
 	/**
+	 * @restrainedmodifiable
+	 */
+	@Override
+	@IpsGenerated
+	public String toString() {
+		// begin-user-code
+		return getProductComponent() == null ? getClass().getSimpleName()
+				: getClass().getSimpleName() + '[' + getProductComponent().toString() + ']';
+		// end-user-code
+	}
+
+	/**
 	 * Creates a new instance of HomeBaseCoverageBuilder to edit this policy.
 	 *
 	 * @generated
 	 */
 	@IpsGenerated
 	public HomeBaseCoverageBuilder modify() {
-		return HomeBaseCoverageBuilder.from(this, null);
+		return HomeBaseCoverageBuilder.from(this, getProductComponent().getRepository());
 	}
 
 	/**
@@ -302,6 +479,37 @@ public class HomeBaseCoverage extends AbstractModelObject
 	@IpsGenerated
 	public static HomeBaseCoverageBuilder builder(IRuntimeRepository runtimeRepository) {
 		return HomeBaseCoverageBuilder.from(new HomeBaseCoverage(), runtimeRepository);
+	}
+
+	/**
+	 * Creates a new HomeBaseCoverageBuilder with a new instance of policy created
+	 * by the given product component.
+	 *
+	 * @generated
+	 */
+	@IpsGenerated
+	public static HomeBaseCoverageBuilder builder(HomeBaseCoverageType productCmpt) {
+		return HomeBaseCoverageBuilder.from(new HomeBaseCoverage(productCmpt), productCmpt.getRepository());
+	}
+
+	/**
+	 * Creates a new HomeBaseCoverageBuilder with a new instance of policy created
+	 * by the product component with the given ID in the runtime repository that
+	 * configures the policy.
+	 *
+	 * @generated
+	 */
+	@IpsGenerated
+	public static HomeBaseCoverageBuilder builder(IRuntimeRepository runtimeRepository, String productCmptId) {
+		HomeBaseCoverageType product = (HomeBaseCoverageType) runtimeRepository.getProductComponent(productCmptId);
+		if (product == null) {
+			throw new RuntimeException("No product component found with given ID!");
+		} else {
+			HomeBaseCoverage policy = product.createHomeBaseCoverage();
+
+			policy.initialize();
+			return HomeBaseCoverageBuilder.from(policy, runtimeRepository);
+		}
 	}
 
 }

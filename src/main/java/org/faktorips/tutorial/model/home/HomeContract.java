@@ -3,11 +3,13 @@ package org.faktorips.tutorial.model.home;
 import org.faktorips.runtime.model.annotation.IpsPolicyCmptType;
 import org.faktorips.runtime.model.annotation.IpsAttributes;
 import org.faktorips.runtime.model.annotation.IpsAssociations;
+import org.faktorips.runtime.model.annotation.IpsConfiguredBy;
 import org.faktorips.runtime.model.annotation.IpsDocumented;
 import org.faktorips.runtime.internal.AbstractModelObject;
 import org.faktorips.runtime.IDeltaSupport;
 import org.faktorips.runtime.ICopySupport;
 import org.faktorips.runtime.IVisitorSupport;
+import org.faktorips.runtime.IConfigurableModelObject;
 import org.faktorips.valueset.IntegerRange;
 import org.faktorips.runtime.model.annotation.IpsAllowedValues;
 import org.faktorips.runtime.model.annotation.IpsDefaultValue;
@@ -16,17 +18,22 @@ import org.faktorips.valueset.UnrestrictedValueSet;
 import org.faktorips.runtime.model.annotation.IpsAttribute;
 import org.faktorips.runtime.model.type.AttributeKind;
 import org.faktorips.runtime.model.type.ValueSetKind;
+import org.faktorips.runtime.model.annotation.IpsConfiguredAttribute;
 import org.faktorips.values.Money;
 import org.faktorips.valueset.MoneyRange;
+import org.faktorips.runtime.internal.ProductConfiguration;
 import java.util.List;
 import java.util.ArrayList;
 import org.faktorips.runtime.model.annotation.IpsAttributeSetter;
 import org.faktorips.runtime.model.annotation.IpsAssociation;
 import org.faktorips.runtime.model.type.AssociationKind;
+import org.faktorips.runtime.model.annotation.IpsMatchingAssociation;
 import org.faktorips.runtime.model.annotation.IpsInverseAssociation;
 import org.faktorips.runtime.model.annotation.IpsAssociationAdder;
 import java.util.Collections;
 import org.faktorips.runtime.model.annotation.IpsAssociationRemover;
+import org.faktorips.runtime.IProductComponent;
+import java.util.Calendar;
 import org.w3c.dom.Element;
 import org.faktorips.runtime.IModelObjectDelta;
 import org.faktorips.runtime.IModelObject;
@@ -39,6 +46,8 @@ import org.faktorips.runtime.IModelObjectVisitor;
 import org.faktorips.runtime.MessageList;
 import org.faktorips.runtime.IValidationContext;
 import org.faktorips.runtime.IRuntimeRepository;
+import org.faktorips.runtime.IObjectReferenceStore;
+import org.faktorips.runtime.internal.XmlCallback;
 import org.faktorips.runtime.internal.IpsStringUtils;
 import org.faktorips.runtime.annotation.IpsGenerated;
 
@@ -52,8 +61,10 @@ import org.faktorips.runtime.annotation.IpsGenerated;
 @IpsPolicyCmptType(name = "home.HomeContract")
 @IpsAttributes({ "paymentMode", "zipcode", "ratingDistrict", "livingSpace", "proposedSumInsured", "sumInsured" })
 @IpsAssociations({ "HomeBaseCoverage", "HomeExtraCoverage" })
+@IpsConfiguredBy(HomeProduct.class)
 @IpsDocumented(bundleName = "org.faktorips.tutorial.model.model-label-and-descriptions", defaultLocale = "en")
-public class HomeContract extends AbstractModelObject implements IDeltaSupport, ICopySupport, IVisitorSupport {
+public class HomeContract extends AbstractModelObject
+		implements IDeltaSupport, ICopySupport, IVisitorSupport, IConfigurableModelObject {
 
 	/**
 	 * The maximal multiplicity of the association with the role name
@@ -255,6 +266,12 @@ public class HomeContract extends AbstractModelObject implements IDeltaSupport, 
 	 */
 	private Money sumInsured = DEFAULT_VALUE_FOR_SUM_INSURED;
 	/**
+	 * References the current product configuration.
+	 *
+	 * @generated
+	 */
+	private ProductConfiguration productConfiguration;
+	/**
 	 * Member variable for zipcode.
 	 *
 	 * @since 1.0
@@ -290,6 +307,20 @@ public class HomeContract extends AbstractModelObject implements IDeltaSupport, 
 	@IpsGenerated
 	public HomeContract() {
 		super();
+		productConfiguration = new ProductConfiguration();
+	}
+
+	/**
+	 * Creates a new HomeContract.
+	 *
+	 * @since 1.0
+	 *
+	 * @generated
+	 */
+	@IpsGenerated
+	public HomeContract(HomeProduct productCmpt) {
+		super();
+		productConfiguration = new ProductConfiguration(productCmpt);
 	}
 
 	/**
@@ -302,7 +333,7 @@ public class HomeContract extends AbstractModelObject implements IDeltaSupport, 
 	@IpsAllowedValues("paymentMode")
 	@IpsGenerated
 	public ValueSet<Integer> getAllowedValuesForPaymentMode() {
-		return MAX_ALLOWED_VALUES_FOR_PAYMENT_MODE;
+		return getHomeProduct().getAllowedValuesForPaymentMode();
 	}
 
 	/**
@@ -313,6 +344,7 @@ public class HomeContract extends AbstractModelObject implements IDeltaSupport, 
 	 * @generated
 	 */
 	@IpsAttribute(name = "paymentMode", kind = AttributeKind.CHANGEABLE, valueSetKind = ValueSetKind.AllValues)
+	@IpsConfiguredAttribute(changingOverTime = false)
 	@IpsGenerated
 	public Integer getPaymentMode() {
 		return paymentMode;
@@ -443,6 +475,7 @@ public class HomeContract extends AbstractModelObject implements IDeltaSupport, 
 	 * @generated
 	 */
 	@IpsAssociation(name = "HomeBaseCoverage", pluralName = "", kind = AssociationKind.Composition, targetClass = HomeBaseCoverage.class, min = 1, max = 1)
+	@IpsMatchingAssociation(source = HomeProduct.class, name = "HomeBaseCoverageType")
 	@IpsInverseAssociation("HomeContract")
 	@IpsGenerated
 	public HomeBaseCoverage getHomeBaseCoverage() {
@@ -481,6 +514,27 @@ public class HomeContract extends AbstractModelObject implements IDeltaSupport, 
 	@IpsGenerated
 	public HomeBaseCoverage newHomeBaseCoverage() {
 		HomeBaseCoverage newHomeBaseCoverage = new HomeBaseCoverage();
+		setHomeBaseCoverage(newHomeBaseCoverage);
+		newHomeBaseCoverage.initialize();
+		return newHomeBaseCoverage;
+	}
+
+	/**
+	 * Creates a new HomeBaseCoverage and adds it as HomeBaseCoverage.
+	 *
+	 * @param homeBaseCoverageType The product component that configures the new
+	 *                             object.
+	 *
+	 * @since 1.0
+	 *
+	 * @generated
+	 */
+	@IpsGenerated
+	public HomeBaseCoverage newHomeBaseCoverage(HomeBaseCoverageType homeBaseCoverageType) {
+		if (homeBaseCoverageType == null) {
+			return newHomeBaseCoverage();
+		}
+		HomeBaseCoverage newHomeBaseCoverage = homeBaseCoverageType.createHomeBaseCoverage();
 		setHomeBaseCoverage(newHomeBaseCoverage);
 		newHomeBaseCoverage.initialize();
 		return newHomeBaseCoverage;
@@ -599,10 +653,137 @@ public class HomeContract extends AbstractModelObject implements IDeltaSupport, 
 	 *
 	 * @restrainedmodifiable
 	 */
+	@Override
 	@IpsGenerated
 	public void initialize() {
+		if (getHomeProduct() != null) {
+			setPaymentMode(getHomeProduct().getDefaultValuePaymentMode());
+		}
 		// begin-user-code
 		// end-user-code
+	}
+
+	/**
+	 * Returns the HomeProduct that configures this object.
+	 *
+	 * @generated
+	 */
+	@IpsGenerated
+	public HomeProduct getHomeProduct() {
+		return (HomeProduct) getProductComponent();
+	}
+
+	/**
+	 * Sets the new HomeProduct that configures this object.
+	 *
+	 * @param homeProduct                            The new HomeProduct.
+	 * @param initPropertiesWithConfiguratedDefaults <code>true</code> if the
+	 *                                               properties should be
+	 *                                               initialized with the defaults
+	 *                                               defined in the HomeProduct.
+	 *
+	 * @generated
+	 */
+	@IpsGenerated
+	public void setHomeProduct(HomeProduct homeProduct, boolean initPropertiesWithConfiguratedDefaults) {
+		setProductComponent(homeProduct);
+		if (initPropertiesWithConfiguratedDefaults) {
+			initialize();
+		}
+	}
+
+	/**
+	 * {@inheritDoc}
+	 *
+	 * @generated
+	 */
+	@Override
+	@IpsGenerated
+	public IProductComponent getProductComponent() {
+		return productConfiguration.getProductComponent();
+	}
+
+	/**
+	 * Sets the current product component.
+	 *
+	 * @generated
+	 */
+	@Override
+	@IpsGenerated
+	public void setProductComponent(IProductComponent productComponent) {
+		productConfiguration.setProductComponent(productComponent);
+	}
+
+	/**
+	 * This method is called when the effective from date has changed, so that the
+	 * reference to the product component generation can be cleared. If this policy
+	 * component contains child components, this method will also clear the
+	 * reference to their product component generations.
+	 * <p>
+	 * The product component generation is cleared if and only if there is a new
+	 * effective from date. If {@link #getEffectiveFromAsCalendar()} returns
+	 * <code>null</code> the product component generation is not reset, for example
+	 * if this model object was removed from its parent.
+	 * <p>
+	 * Clients may change the behavior of resetting the product component by
+	 * overwriting {@link #resetProductCmptGenerationAfterEffectiveFromHasChanged()}
+	 * instead of this method.
+	 *
+	 * @generated
+	 */
+	@IpsGenerated
+	public void effectiveFromHasChanged() {
+		if (getEffectiveFromAsCalendar() != null) {
+			resetProductCmptGenerationAfterEffectiveFromHasChanged();
+		}
+		if (homeBaseCoverage != null) {
+			homeBaseCoverage.effectiveFromHasChanged();
+		}
+	}
+
+	/**
+	 * Clears the product component generation.
+	 * <p>
+	 * This method can be overwritten to affect the behavior in case of an
+	 * effective-date change.
+	 *
+	 * @generated
+	 */
+	@IpsGenerated
+	protected void resetProductCmptGenerationAfterEffectiveFromHasChanged() {
+		productConfiguration.resetProductCmptGeneration();
+	}
+
+	/**
+	 * {@inheritDoc}
+	 *
+	 * @generated
+	 */
+	@Override
+	@IpsGenerated
+	public Calendar getEffectiveFromAsCalendar() {
+		// TODO Implement access to effective from.
+		// To avoid that the generator overwrites the implementation,
+		// you have to add NOT after @generated in the Javadoc!
+		return null;
+	}
+
+	/**
+	 * {@inheritDoc}
+	 *
+	 * @generated
+	 */
+	@Override
+	@IpsGenerated
+	protected void initFromXml(Element objectEl, boolean initWithProductDefaultsBeforeReadingXmlData,
+			IRuntimeRepository productRepository, IObjectReferenceStore store, XmlCallback xmlCallback,
+			String currPath) {
+		productConfiguration.initFromXml(objectEl, productRepository);
+		if (initWithProductDefaultsBeforeReadingXmlData) {
+			initialize();
+		}
+		super.initFromXml(objectEl, initWithProductDefaultsBeforeReadingXmlData, productRepository, store, xmlCallback,
+				currPath);
 	}
 
 	/**
@@ -774,9 +955,21 @@ public class HomeContract extends AbstractModelObject implements IDeltaSupport, 
 		if (newCopy == null) {
 			newCopy = new HomeContract();
 			copyMap.put(this, newCopy);
+			newCopy.copyProductCmptAndGenerationInternal(this);
 			copyProperties(newCopy, copyMap);
 		}
 		return newCopy;
+	}
+
+	/**
+	 * Copies the product component and product component generation from the other
+	 * object.
+	 *
+	 * @generated
+	 */
+	@IpsGenerated
+	protected void copyProductCmptAndGenerationInternal(HomeContract otherObject) {
+		productConfiguration.copy(otherObject.productConfiguration);
 	}
 
 	/**
@@ -886,13 +1079,25 @@ public class HomeContract extends AbstractModelObject implements IDeltaSupport, 
 	}
 
 	/**
+	 * @restrainedmodifiable
+	 */
+	@Override
+	@IpsGenerated
+	public String toString() {
+		// begin-user-code
+		return getProductComponent() == null ? getClass().getSimpleName()
+				: getClass().getSimpleName() + '[' + getProductComponent().toString() + ']';
+		// end-user-code
+	}
+
+	/**
 	 * Creates a new instance of HomeContractBuilder to edit this policy.
 	 *
 	 * @generated
 	 */
 	@IpsGenerated
 	public HomeContractBuilder modify() {
-		return HomeContractBuilder.from(this, null);
+		return HomeContractBuilder.from(this, getProductComponent().getRepository());
 	}
 
 	/**
@@ -931,6 +1136,37 @@ public class HomeContract extends AbstractModelObject implements IDeltaSupport, 
 	}
 
 	/**
+	 * Creates a new HomeContractBuilder with a new instance of policy created by
+	 * the given product component.
+	 *
+	 * @generated
+	 */
+	@IpsGenerated
+	public static HomeContractBuilder builder(HomeProduct productCmpt) {
+		return HomeContractBuilder.from(new HomeContract(productCmpt), productCmpt.getRepository());
+	}
+
+	/**
+	 * Creates a new HomeContractBuilder with a new instance of policy created by
+	 * the product component with the given ID in the runtime repository that
+	 * configures the policy.
+	 *
+	 * @generated
+	 */
+	@IpsGenerated
+	public static HomeContractBuilder builder(IRuntimeRepository runtimeRepository, String productCmptId) {
+		HomeProduct product = (HomeProduct) runtimeRepository.getProductComponent(productCmptId);
+		if (product == null) {
+			throw new RuntimeException("No product component found with given ID!");
+		} else {
+			HomeContract policy = product.createHomeContract();
+
+			policy.initialize();
+			return HomeContractBuilder.from(policy, runtimeRepository);
+		}
+	}
+
+	/**
 	 * Returns the proposedSumInsured.
 	 *
 	 * @since 1.0
@@ -942,11 +1178,10 @@ public class HomeContract extends AbstractModelObject implements IDeltaSupport, 
 	public Money getProposedSumInsured() {
 		// begin-user-code
 		// TODO: later we'll implement this with a product data lookup
-		return Money.euro(650)
-				.multiply(
-					livingSpace != null ?
-							livingSpace.intValue() : 0
-				);
+		// begin-user-code
+		HomeProduct prod = getHomeProduct();
+		return prod == null ? Money.NULL
+				: prod.getProposedSumInsuredPerSqm().multiply(livingSpace != null ? livingSpace : Integer.valueOf(0));
 		// end-user-code
 	}
 

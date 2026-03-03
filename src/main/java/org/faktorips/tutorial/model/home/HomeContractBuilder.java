@@ -225,6 +225,23 @@ public class HomeContractBuilder {
 		}
 
 		/**
+		 * Creates a new instance of HomeBaseCoverage from a given product component and
+		 * sets it as the target of the association HomeBaseCoverage.
+		 *
+		 * @generated
+		 */
+		@IpsGenerated
+		public HomeBaseCoverageBuilder homeBaseCoverage(String productCmptId) {
+			if (getRepository() == null) {
+				throw new RuntimeException("No repository given! ");
+			}
+			HomeBaseCoverageBuilder targetBuilder = null;
+			targetBuilder = HomeBaseCoverage.builder(getRepository(), productCmptId);
+			getResult().setHomeBaseCoverage(targetBuilder.getResult());
+			return targetBuilder;
+		}
+
+		/**
 		 * Creates a new instance of a subclass of HomeExtraCoverage with the given
 		 * builder and sets it as the target of the association HomeExtraCoverage.
 		 *
@@ -320,6 +337,23 @@ public class HomeContractBuilder {
 		@IpsGenerated
 		public HomeContractBuilder homeBaseCoverage() {
 			HomeBaseCoverageBuilder targetBuilder = HomeBaseCoverage.builder();
+			getResult().setHomeBaseCoverage(targetBuilder.getResult());
+			return done();
+		}
+
+		/**
+		 * Creates a new instance of HomeBaseCoverage from a given product component and
+		 * sets it as the target of the association HomeBaseCoverage.
+		 *
+		 * @generated
+		 */
+		@IpsGenerated
+		public HomeContractBuilder homeBaseCoverage(String productCmptId) {
+			if (getRepository() == null) {
+				throw new RuntimeException("No repository given! ");
+			}
+			HomeBaseCoverageBuilder targetBuilder = null;
+			targetBuilder = HomeBaseCoverage.builder(getRepository(), productCmptId);
 			getResult().setHomeBaseCoverage(targetBuilder.getResult());
 			return done();
 		}
