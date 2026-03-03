@@ -130,7 +130,7 @@ public class HomeExtraCoverage extends AbstractModelObject
 	 *
 	 * @generated
 	 */
-	@IpsAssociation(name = "HomeContract", pluralName = "", kind = AssociationKind.CompositionToMaster, targetClass = HomeContract.class, min = 1, max = 1)
+	@IpsAssociation(name = "HomeContract", pluralName = "", kind = AssociationKind.CompositionToMaster, targetClass = HomeContract.class, min = 0, max = 1)
 	@IpsInverseAssociation("HomeExtraCoverage")
 	@IpsGenerated
 	public HomeContract getHomeContract() {

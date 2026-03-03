@@ -2,7 +2,7 @@
 <PolicyCmptType xmlns="http://www.faktorzehn.org" configurableByProductCmptType="true" productCmptType="home.HomeProduct" since="1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.faktorzehn.org https://doc.faktorzehn.org/schema/faktor-ips/26.1/PolicyCmptType.xsd" xml:space="preserve">
  <Label locale="en"/>
  <Description locale="en"/>
- <Association associationType="comp" configurable="true" inverseAssociation="HomeContract" maxCardinality="1" minCardinality="1" modifier="published" since="1.0" target="home.HomeBaseCoverage" targetRoleSingular="HomeBaseCoverage">
+ <Association associationType="comp" configurable="true" inverseAssociation="HomeContract" maxCardinality="1" minCardinality="0" modifier="published" since="1.0" target="home.HomeBaseCoverage" targetRoleSingular="HomeBaseCoverage">
   <Label locale="en"/>
   <Description locale="en"/>
  </Association>

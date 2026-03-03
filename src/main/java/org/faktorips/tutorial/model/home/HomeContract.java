@@ -75,7 +75,7 @@ public class HomeContract extends AbstractModelObject
 	 *
 	 * @generated
 	 */
-	public static final IntegerRange MAX_MULTIPLICITY_OF_HOME_BASE_COVERAGE = IntegerRange.valueOf(1, 1);
+	public static final IntegerRange MAX_MULTIPLICITY_OF_HOME_BASE_COVERAGE = IntegerRange.valueOf(0, 1);
 	/**
 	 * The name of the association homeBaseCoverage.
 	 *
@@ -478,7 +478,7 @@ public class HomeContract extends AbstractModelObject
 	 *
 	 * @generated
 	 */
-	@IpsAssociation(name = "HomeBaseCoverage", pluralName = "", kind = AssociationKind.Composition, targetClass = HomeBaseCoverage.class, min = 1, max = 1)
+	@IpsAssociation(name = "HomeBaseCoverage", pluralName = "", kind = AssociationKind.Composition, targetClass = HomeBaseCoverage.class, min = 0, max = 1)
 	@IpsMatchingAssociation(source = HomeProduct.class, name = "HomeBaseCoverageType")
 	@IpsInverseAssociation("HomeContract")
 	@IpsGenerated
